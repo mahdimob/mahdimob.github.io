@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahdi Mobarek — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: rgba(255,255,255,0.07);
+    --accent: #6EE7B7;
+    --accent2: #3B82F6;
+    --accent3: #F59E0B;
+    --text: #e8e6e0;
+    --muted: #7a7872;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .logo {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  nav .logo span { color: var(--muted); }
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  nav a {
+    font-size: 0.8rem;
+    font-family: var(--mono);
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 4rem;
+  }
+  .hero-text { flex: 1; }
+  .hero-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    background: rgba(110,231,183,0.08);
+    border: 1px solid rgba(110,231,183,0.2);
+    border-radius: 2px;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero .subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    font-family: var(--mono);
+  }
+  .hero-desc {
+    max-width: 520px;
+    color: #a8a49e;
+    font-size: 0.97rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0d0d;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: #a7f3d0; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid rgba(110,231,183,0.3);
+  }
+  .btn-outline:hover {
+    background: rgba(110,231,183,0.06);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  /* ── AVATAR AREA ── */
+  .hero-visual {
+    width: 280px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .avatar-ring {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 2px solid rgba(110,231,183,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    position: relative;
+  }
+  .avatar-ring::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba(110,231,183,0.08);
+  }
+  .avatar-initials {
+    font-family: var(--mono);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+  }
+  .quick-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .info-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-family: var(--mono);
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.4rem 0.8rem;
+  }
+  .info-pill .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    opacity: 0.6;
+  }
+  .section-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 1rem;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover {
+    border-color: rgba(110,231,183,0.2);
+    transform: translateY(-2px);
+  }
+  .skill-card .sk-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #c8c4be;
+  }
+  .tag.hi { background: rgba(110,231,183,0.07); border-color: rgba(110,231,183,0.18); color: var(--accent); }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.25s, transform 0.25s;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover {
+    border-color: rgba(110,231,183,0.15);
+    transform: translateY(-3px);
+  }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+  }
+  .project-icon {
+    font-size: 1.5rem;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(110,231,183,0.07);
+    border: 1px solid rgba(110,231,183,0.12);
+    border-radius: 3px;
+  }
+  .project-links {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .icon-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .icon-link:hover { color: var(--accent); border-color: rgba(110,231,183,0.2); background: rgba(110,231,183,0.05); }
+  .icon-link svg { width: 14px; height: 14px; }
+  .project-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .project-date {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: #a8a49e;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    flex: 1;
+  }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: auto;
+  }
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    background: rgba(59,130,246,0.07);
+    border: 1px solid rgba(59,130,246,0.15);
+    color: #93c5fd;
+  }
+
+  /* ── EDUCATION & XP ── */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    display: flex;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    position: relative;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot {
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid rgba(110,231,183,0.4);
+    flex-shrink: 0;
+    margin-top: 3px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tl-dot::after {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .tl-body { flex: 1; }
+  .tl-date {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.2rem;
+  }
+  .tl-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .tl-org {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-family: var(--mono);
+    margin-bottom: 0.5rem;
+  }
+  .tl-detail {
+    font-size: 0.88rem;
+    color: #a8a49e;
+    line-height: 1.7;
+  }
+
+  /* ── LANGUAGES ── */
+  .lang-grid {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .lang-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    min-width: 140px;
+    text-align: center;
+  }
+  .lang-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+  .lang-level {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .lang-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 1px;
+    margin-top: 0.75rem;
+    overflow: hidden;
+  }
+  .lang-fill { height: 100%; border-radius: 1px; background: var(--accent); }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-card:hover {
+    border-color: rgba(110,231,183,0.2);
+    transform: translateY(-2px);
+    color: var(--accent);
+  }
+  .contact-icon {
+    width: 36px; height: 36px;
+    border-radius: 3px;
+    background: rgba(110,231,183,0.06);
+    border: 1px solid rgba(110,231,183,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { width: 16px; height: 16px; color: var(--accent); }
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.15rem;
+  }
+  .contact-value { font-size: 0.85rem; font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text > * { animation: fadeUp 0.7s ease both; }
+  .hero-text > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-text > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-text > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-text > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero-text > *:nth-child(5) { animation-delay: 0.45s; }
+  .hero-visual { animation: fadeUp 0.9s 0.3s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { flex-direction: column-reverse; gap: 2rem; padding-top: 7rem; }
+    .hero-visual { width: 100%; flex-direction: row; align-items: center; }
+    .avatar-ring { width: 120px; height: 120px; }
+    .avatar-initials { font-size: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    nav ul { gap: 1rem; }
+    .hero h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">MM<span>.dev</span></div>
+  <ul>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#competences">Skills</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Recherche alternance · Mai 2026</div>
+    <h1>Mahdi<br><span class="accent">Mobarek</span></h1>
+    <div class="subtitle">Étudiant en Informatique — Licence 3e année</div>
+    <p class="hero-desc">
+      Passionné par le développement logiciel, je construis des applications avec une attention particulière à l'architecture et à la qualité du code. Candidat pour un Master en Informatique à la rentrée 2026, je recherche une alternance débutant en mai 2026.
+    </p>
+    <div class="hero-cta">
+      <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+      <a href="mailto:mahdimobarek360@gmail.com" class="btn btn-outline">Me contacter</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-ring">
+      <div class="avatar-initials">MM</div>
+    </div>
+    <div class="quick-info">
+      <div class="info-pill"><div class="dot"></div>Caen, France</div>
+      <div class="info-pill"><div class="dot"></div>Université de Caen</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Projets GitHub</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- Bataille Navale -->
+    <a class="project-card" href="https://github.com/mahdimob/bataille_Navale" target="_blank" rel="noopener">
+      <div class="project-header">
+        <div class="project-icon">🚢</div>
+        <div class="project-links">
+          <span class="icon-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+      <h3 class="project-title">Jeu Bataille Navale</h3>
+      <div class="project-date">Octobre 2025</div>
+      <p class="project-desc">
+        Implémentation complète du jeu de bataille navale avec une interface utilisateur graphique. Architecture MVC rigoureuse, gestion des règles du jeu et placement des navires sur grille.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Java</span>
+        <span class="stack-tag">MVC</span>
+        <span class="stack-tag">Interface graphique</span>
+      </div>
+    </a>
+
+    <!-- IA / Aide à la Décision -->
+    <a class="project-card" href="https://github.com/mahdimob/Aide-a-la-Decision-en-Intelligence-Artificielle" target="_blank" rel="noopener">
+      <div class="project-header">
+        <div class="project-icon">🤖</div>
+        <div class="project-links">
+          <span class="icon-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+      <h3 class="project-title">Aide à la Décision — IA</h3>
+      <div class="project-date">2024 – 2025</div>
+      <p class="project-desc">
+        Système d'aide à la décision basé sur des algorithmes d'intelligence artificielle. Exploration des techniques de recherche et d'optimisation pour résoudre des problèmes complexes de décision.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Intelligence Artificielle</span>
+        <span class="stack-tag">Algorithmes</span>
+      </div>
+    </a>
+
+    <!-- CoreWar -->
+    <a class="project-card" href="https://github.com/mahdimob/CoreWar" target="_blank" rel="noopener">
+      <div class="project-header">
+        <div class="project-icon">⚔️</div>
+        <div class="project-links">
+          <span class="icon-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+      <h3 class="project-title">Jeu CoreWar</h3>
+      <div class="project-date">Avril 2024 – Avril 2025</div>
+      <p class="project-desc">
+        Jeu où deux programmes s'affrontent dans une mémoire simulée (MARS). Interface graphique complète visualisant 8 000 cases mémoire avec couleurs dynamiques. Architecture orientée objet étendue avec pattern MVC et système d'observation. Chaque instruction possède sa propre classe dédiée.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Java</span>
+        <span class="stack-tag">MVC</span>
+        <span class="stack-tag">POO</span>
+        <span class="stack-tag">Interface graphique</span>
+        <span class="stack-tag">Design patterns</span>
+      </div>
+    </a>
+
+    <!-- BlackJack -->
+    <a class="project-card" href="https://github.com/mahdimob/Jeu-BlackJack" target="_blank" rel="noopener">
+      <div class="project-header">
+        <div class="project-icon">🃏</div>
+        <div class="project-links">
+          <span class="icon-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+      <h3 class="project-title">Jeu BlackJack</h3>
+      <div class="project-date">Octobre 2025</div>
+      <p class="project-desc">
+        Implémentation complète du jeu de cartes BlackJack avec modélisation fidèle des règles officielles. Développement d'une bibliothèque de cartes réutilisable, architecture MVC et interface utilisateur graphique.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Java</span>
+        <span class="stack-tag">MVC</span>
+        <span class="stack-tag">OOP</span>
+        <span class="stack-tag">Interface graphique</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Autres projets mentionnés -->
+  <div style="margin-top:2rem; padding:1.5rem; background:var(--surface); border:1px solid var(--border); border-radius:4px;">
+    <div style="font-family:var(--mono); font-size:0.72rem; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1rem;">Autres projets réalisés</div>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <div style="flex:1; min-width:220px;">
+        <div style="font-weight:600; font-size:0.9rem; margin-bottom:0.25rem;">TodoList — Gestion des Tâches</div>
+        <div style="font-size:0.82rem; color:#a8a49e;">App React avec backend Neo4j & GraphQL — Nov. 2025</div>
+      </div>
+      <div style="flex:1; min-width:220px;">
+        <div style="font-weight:600; font-size:0.9rem; margin-bottom:0.25rem;">EvCaen — Événements à Caen</div>
+        <div style="font-size:0.82rem; color:#a8a49e;">Site web frontend HTML/CSS/JS + backend PHP — Mai 2024</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="section-divider"></div>
+
+<!-- COMPÉTENCES -->
+<section id="competences">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Compétences</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="sk-label">Langages de programmation</div>
+      <div class="skill-tags">
+        <span class="tag hi">Java</span>
+        <span class="tag hi">Python</span>
+        <span class="tag">C</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sk-label">Développement Web</div>
+      <div class="skill-tags">
+        <span class="tag hi">React</span>
+        <span class="tag hi">JavaScript</span>
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">PHP</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sk-label">Architecture & Patterns</div>
+      <div class="skill-tags">
+        <span class="tag hi">MVC</span>
+        <span class="tag">POO</span>
+        <span class="tag">Observer</span>
+        <span class="tag">Design Patterns</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sk-label">Bases de données & APIs</div>
+      <div class="skill-tags">
+        <span class="tag">Neo4j</span>
+        <span class="tag">GraphQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Formation & Expérience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:4rem;">
+    <div>
+      <div style="font-family:var(--mono); font-size:0.72rem; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1.5rem;">Formation</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-date">2025 — En cours</div>
+            <div class="tl-title">Licence Informatique — 3e année</div>
+            <div class="tl-org">Université de Caen · Caen, France</div>
+            <div class="tl-detail">Candidat pour un Master à la rentrée 2026. Recherche d'alternance dès mai 2026.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-date">2023</div>
+            <div class="tl-title">Licence Informatique</div>
+            <div class="tl-org">Université UMMTO · Tizi Ouzou, Algérie</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-date">2020</div>
+            <div class="tl-title">Baccalauréat Scientifique</div>
+            <div class="tl-org">Omar El Mokhtar · Algérie</div>
+            <div class="tl-detail">Spécialité Sciences expérimentales</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-family:var(--mono); font-size:0.72rem; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1.5rem;">Expérience</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-date">Mars 2024 — Présent</div>
+            <div class="tl-title">Employé en restauration rapide</div>
+            <div class="tl-org">Domino's Pizza · Caen, France</div>
+            <div class="tl-detail">Travail en équipe, gestion du temps, service client en parallèle des études.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:2.5rem; font-family:var(--mono); font-size:0.72rem; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1.5rem;">Langues</div>
+      <div class="lang-grid">
+        <div class="lang-card">
+          <div class="lang-name">Kabyle</div>
+          <div class="lang-level">Maternelle</div>
+          <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Français</div>
+          <div class="lang-level">Bilingue</div>
+          <div class="lang-bar"><div class="lang-fill" style="width:95%"></div></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Anglais</div>
+          <div class="lang-level">Académique</div>
+          <div class="lang-bar"><div class="lang-fill" style="width:65%"></div></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Arabe</div>
+          <div class="lang-level">Académique</div>
+          <div class="lang-bar"><div class="lang-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid">
+    <a href="mailto:mahdimobarek360@gmail.com" class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">mahdimobarek360@gmail.com</div>
+      </div>
+    </a>
+    <a href="tel:0753848974" class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-label">Téléphone</div>
+        <div class="contact-value">07 53 84 89 74</div>
+      </div>
+    </a>
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-label">Localisation</div>
+        <div class="contact-value">Caen, France (14200)</div>
+      </div>
+    </div>
+    <a href="https://github.com/mahdimob" class="contact-card" target="_blank" rel="noopener">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-value">github.com/mahdimob</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>Mahdi Mobarek &nbsp;·&nbsp; Portfolio 2025–2026 &nbsp;·&nbsp; Caen, France</span>
+</footer>
+
+</body>
+</html>
